@@ -13,17 +13,73 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --udinus-blue: #112b58;
+        --udinus-gold: #fdb913;
+        --page-bg: #f4f6f9;
+      }
+
+      body {
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--udinus-blue);
+        background-image: radial-gradient(rgba(253, 185, 19, 0.18) 1.5px, transparent 1.5px);
+        background-size: 25px 25px;
+        min-height: 100vh;
+      }
+
+      .text-udinus {
+        color: var(--udinus-blue) !important;
+      }
+
+      .text-gold {
+        color: var(--udinus-gold) !important;
+      }
+
+      .login-card {
+        border-top: 5px solid var(--udinus-gold) !important;
+      }
+
+      .form-control:focus {
+        border-color: var(--udinus-gold);
+        box-shadow: 0 0 0 0.25rem rgba(253, 185, 19, 0.25);
+      }
+
+      .btn-udinus {
+        background-color: var(--udinus-blue);
+        color: var(--udinus-gold);
+        border: 2px solid var(--udinus-gold);
+        transition: all 0.3s ease;
+      }
+
+      .btn-udinus:hover,
+      .btn-udinus:focus {
+        background-color: var(--udinus-gold);
+        color: var(--udinus-blue);
+        border-color: var(--udinus-gold);
+      }
+
+      .result-box {
+        border-left: 5px solid var(--udinus-gold) !important;
+      }
+    </style>
   </head>
-  <body class="bg-danger-subtle">
+  <body>
     <div class="container mt-5 pt-5">
       <div class="row">
         <div class="col-12 col-sm-8 col-md-6 m-auto">
-          <div class="card border-0 shadow rounded-5">
-            <div class="card-body">
+          <div class="card border-0 shadow-lg rounded-5 login-card">
+            <div class="card-body p-4 p-md-5">
               <div class="text-center mb-3">
-                <i class="bi bi-person-circle h1 display-4"></i>
-                <p>My Daily Journal</p>
-                <hr />
+                <i class="bi bi-person-circle h1 display-4 text-udinus"></i>
+                <p class="fw-bold fs-5 mt-2 mb-2 text-udinus">
+                  My Daily <span class="text-gold">Journal</span>
+                </p>
+                <hr style="border-color: var(--udinus-gold); opacity: 0.75;" />
               </div>
 
               <form action="" method="post" id="loginForm">
@@ -42,7 +98,9 @@
                   placeholder="Password"
                 />
                 <div class="text-center my-3 d-grid">
-                  <button type="submit" class="btn btn-danger rounded-4">Login</button>
+                  <button type="submit" class="btn btn-udinus rounded-4 fw-bold py-2">
+                    Login
+                  </button>
                 </div>
               </form>
             </div>
@@ -62,10 +120,10 @@
 
         // Validasi server-side: cek apakah username atau password kosong
         if ($userInput == "") {
-            $hasil .= "Username tidak boleh kosong!";
+            $hasil .= '<span class="text-danger fw-semibold">Username tidak boleh kosong!</span>';
             return $hasil;
         } elseif ($passInput == "") {
-            $hasil .= "Password tidak boleh kosong!";
+            $hasil .= '<span class="text-danger fw-semibold">Password tidak boleh kosong!</span>';
             return $hasil;
         }
 
@@ -90,8 +148,14 @@
         $userInput = trim($_POST['user'] ?? '');
         $passInput = trim($_POST['pass'] ?? '');
 
-        echo '<div class="container mt-3">';
-        echo prosesLogin($userInput, $passInput);
+        echo '<div class="container mt-3 pb-5">';
+        echo '  <div class="row">';
+        echo '    <div class="col-12 col-sm-8 col-md-6 m-auto">';
+        echo '      <div class="bg-white rounded-4 shadow-sm p-3 result-box text-udinus">';
+        echo          prosesLogin($userInput, $passInput);
+        echo '      </div>';
+        echo '    </div>';
+        echo '  </div>';
         echo '</div>';
     }
     ?>
